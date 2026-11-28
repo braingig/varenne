@@ -37,12 +37,16 @@ function App(){
  .to('.vision-first',{y:-45,opacity:0,duration:.18},.38)
  .fromTo('.vision-second',{y:45,opacity:0},{y:0,opacity:1,duration:.2},.53)
  .to('.orbit-label b',{rotation:-150,ease:'none',duration:1},0);
- const people=gsap.timeline({scrollTrigger:{trigger:'.people-orbit',start:'top top',end:'bottom bottom',scrub:1}});
- people.to('.photo-wheel',{rotation:100,scale:.76,xPercent:-85,ease:'none',duration:1},0)
- .to('.people-intro',{y:-180,opacity:0,duration:.16},.04)
- .fromTo('.foundation',{opacity:0,y:80},{opacity:1,y:0,duration:.15},.18)
- .to('.foundation',{opacity:0,y:-80,duration:.12},.45)
- .fromTo('.studio-metrics',{opacity:0,y:100},{opacity:1,y:0,duration:.2},.53);
+ const desktop=()=>window.innerWidth>760;
+ const people=gsap.timeline({scrollTrigger:{trigger:'.people-orbit',start:'top top',end:'bottom bottom',scrub:1,invalidateOnRefresh:true}});
+ people.to('.photo-wheel',{rotation:100,ease:'none',duration:1},0)
+ .to('.people-intro',{y:-100,opacity:0,duration:.14},.04)
+ .to('.photo-wheel',{top:()=>desktop()?'50%':'66%',duration:.18,ease:'power1.inOut'},.16)
+ .fromTo('.foundation',{opacity:0,y:40},{opacity:1,y:0,duration:.1},.35)
+ .to('.foundation',{opacity:0,y:-40,duration:.1},.51)
+ .to('.photo-field',{clipPath:'inset(0 53% 0 0)',duration:.15},.58)
+ .to('.photo-wheel',{left:'24%',scale:.85,duration:.15},.58)
+ .fromTo('.studio-metrics',{opacity:0,y:50},{opacity:1,y:0,duration:.16},.74);
  gsap.fromTo('.discipline-wheel',{rotation:-40},{rotation:40,ease:'none',scrollTrigger:{trigger:'.closing-orbit',start:'top bottom',end:'bottom top',scrub:1}});
  ScrollTrigger.create({trigger:'.hero',start:'bottom 80px',onEnter:()=>document.querySelector('header').classList.add('past-hero'),onLeaveBack:()=>document.querySelector('header').classList.remove('past-hero')});
  ScrollTrigger.create({trigger:'.dark-story',start:'top 70px',end:'bottom top',onToggle:self=>document.querySelector('header').classList.toggle('on-dark',self.isActive)});
