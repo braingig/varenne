@@ -53,3 +53,12 @@ header .brand,header.past-hero .brand,header.on-dark .brand{background:#101c2be8
  .studio-metric strong{font-size:min(5vw,8svh)}
  .studio-metric span{font-size:min(3.4vw,5.6svh);line-height:1.03}
 }
+/* Unboxed editorial navigation. */
+header,header.past-hero{color:#101c2b;background:transparent;mix-blend-mode:normal}
+header nav,header .brand,header.past-hero .brand,header.on-dark .brand{background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;padding:0;margin:0;color:inherit;text-shadow:none}
+header nav{padding-top:1px}
+header nav a{color:inherit}
+header nav a:hover{color:inherit;opacity:.65}
+header.on-dark,header.on-image,header.on-vision-dark{color:#f5f7fa}
+header.on-image{text-shadow:0 1px 8px #101c2b80}
+@media(max-width:760px){header nav{font-size:12px;gap:5px}}

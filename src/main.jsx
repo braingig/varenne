@@ -48,6 +48,8 @@ function App(){
  .fromTo('.studio-metrics',{opacity:0,y:50},{opacity:1,y:0,duration:.16},.74);
  gsap.fromTo('.discipline-wheel',{rotation:-40},{rotation:40,ease:'none',scrollTrigger:{trigger:'.closing-orbit',start:'top bottom',end:'bottom top',scrub:1}});
  ScrollTrigger.create({trigger:'.hero',start:'bottom 80px',onEnter:()=>document.querySelector('header').classList.add('past-hero'),onLeaveBack:()=>document.querySelector('header').classList.remove('past-hero')});
+ gsap.utils.toArray('.landscape, .development').forEach(el=>ScrollTrigger.create({trigger:el,start:'top 70px',end:'bottom 70px',onToggle:self=>document.querySelector('header').classList.toggle('on-image',self.isActive)}));
+ ScrollTrigger.create({trigger:'.philosophy',start:'top top',end:'bottom bottom',onUpdate:self=>document.querySelector('header').classList.toggle('on-vision-dark',self.isActive&&self.progress>.68),onLeave:()=>document.querySelector('header').classList.remove('on-vision-dark'),onLeaveBack:()=>document.querySelector('header').classList.remove('on-vision-dark')});
  ScrollTrigger.create({trigger:'.dark-story',start:'top 70px',end:'bottom top',onToggle:self=>document.querySelector('header').classList.toggle('on-dark',self.isActive)});
  },root);return()=>ctx.revert()},[]);
  useEffect(()=>{const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)})},{rootMargin:'-15% 0px -65% 0px'});document.querySelectorAll('main [id]').forEach(el=>observer.observe(el));return()=>observer.disconnect()},[]);
