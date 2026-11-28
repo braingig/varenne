@@ -44,8 +44,7 @@ function App(){
  .to('.photo-wheel',{top:()=>desktop()?'50%':'66%',duration:.18,ease:'power1.inOut'},.16)
  .fromTo('.foundation',{opacity:0,y:40},{opacity:1,y:0,duration:.1},.35)
  .to('.foundation',{opacity:0,y:-40,duration:.1},.51)
- .to('.photo-field',{clipPath:'inset(0 53% 0 0)',duration:.15},.58)
- .to('.photo-wheel',{left:'24%',scale:.85,duration:.15},.58)
+ .to('.photo-wheel',{left:'25%',top:'50%',scale:()=>desktop()?.6:.26,duration:.15,ease:'power1.inOut'},.58)
  .fromTo('.studio-metrics',{opacity:0,y:50},{opacity:1,y:0,duration:.16},.74);
  gsap.fromTo('.discipline-wheel',{rotation:-40},{rotation:40,ease:'none',scrollTrigger:{trigger:'.closing-orbit',start:'top bottom',end:'bottom top',scrub:1}});
  ScrollTrigger.create({trigger:'.hero',start:'bottom 80px',onEnter:()=>document.querySelector('header').classList.add('past-hero'),onLeaveBack:()=>document.querySelector('header').classList.remove('past-hero')});

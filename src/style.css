@@ -46,3 +46,10 @@ header .brand,header.past-hero .brand,header.on-dark .brand{background:#101c2be8
 @media(max-width:760px){.closing-orbit{--badge-radius:43vw;--badge-size:60px;min-height:85svh}.closing-orbit h2{width:63vw;font-size:9vw;line-height:.96}.discipline-wheel b{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.photo-field{display:none}.people-intro{max-width:none}.foundation{max-width:none;left:auto;width:auto}}
 @media(min-width:761px){.people-label{left:auto;right:6%;top:10%;text-align:right}}
+/* Fit the full photograph orbit instead of cutting tiles at a column boundary. */
+.photo-field{clip-path:none}
+@media(min-width:761px){
+ .studio-metrics{left:59%;right:9%;top:19%;bottom:15%}
+ .studio-metric strong{font-size:min(5vw,8svh)}
+ .studio-metric span{font-size:min(3.4vw,5.6svh);line-height:1.03}
+}
